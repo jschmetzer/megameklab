@@ -42,7 +42,6 @@ import javax.swing.SwingUtilities;
 import javax.swing.ToolTipManager;
 import javax.swing.UIManager;
 
-import io.sentry.Sentry;
 import megamek.MMLoggingConstants;
 import megamek.MegaMek;
 import megamek.SuiteConstants;
@@ -144,18 +143,6 @@ public class MegaMekLab {
         }
 
         ObjectInputFilter.Config.setSerialFilter(sanityInputFilter);
-
-        Sentry.init(options -> {
-            options.setEnableExternalConfiguration(true);
-            options.setDsn("https://6dfac298f9ed6fb0d9a9f7e5669d386b@sentry.tapenvy.us/9");
-            options.setEnvironment("production");
-            options.setTracesSampleRate(1.0);
-            options.setProfilesSampleRate(1.0);
-            options.setEnableAppStartProfiling(true);
-            options.setDebug(true);
-            options.setServerName("MegaMekLabClient");
-            options.setRelease(SuiteConstants.VERSION.toString());
-        });
 
         // First, create a global default exception handler
         Thread.setDefaultUncaughtExceptionHandler((thread, t) -> {
